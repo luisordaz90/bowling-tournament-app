@@ -36,6 +36,16 @@ Consumes: bowling-tourney-service API (default `http://localhost:3000`)
 - **No dead code:** when a route is removed or replaced in the spec, delete the client method and any UI that depends on it
 - Use flat routes; don't add calls to routes marked `deprecated: true`
 - Prefer typed interfaces over `any` for responses
+- **Breaking server changes ship as paired PRs:** the service PR changes the spec; a PR here adapts `api.ts` and the affected pages, and both merge together (server first)
+
+### API Response Conventions (from the spec)
+Endpoints are being migrated ticket by ticket; until an endpoint is migrated, `api.ts` follows its current spec entry.
+- Numbers are numbers; one response shape per endpoint
+- Errors: `{ error, code, details? }` — branch on `code`, not on the message text
+- DELETE → `204` with no body
+- camelCase keys everywhere, including nested objects
+- Instants are ISO 8601 UTC; calendar dates are `YYYY-MM-DD` (don't parse them as instants)
+- Collections: `{ items, pagination: { cursor, limit } }`; fetch the next page with `?cursor=<pagination.cursor>`, stop when it's `null`
 
 ### RBAC
 - `src/lib/rbac.ts` — role definitions and permission checks
