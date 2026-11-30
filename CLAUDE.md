@@ -28,6 +28,15 @@ Consumes: bowling-tourney-service API (default `http://localhost:3000`)
 - `src/lib/api.ts` — typed API client with namespaces: `leagues`, `tournaments`, `teams`, `players`, `registrations`, `matches`, `scores`, `statistics`
 - All API calls go through `ApiClient.request()` which handles auth headers and error formatting
 
+### API Contract
+- The contract is `bowling-tourney-service/bowling_api_oas.yaml` — `api.ts` paths, request bodies, and interfaces must match it
+- **Changes cascade both ways:**
+  - Spec → client: when the spec changes, update `api.ts` and the pages using it in the same PR
+  - Client → spec: if the UI needs a route or field the spec doesn't have, change the service and spec first — never call undocumented endpoints
+- **No dead code:** when a route is removed or replaced in the spec, delete the client method and any UI that depends on it
+- Use flat routes; don't add calls to routes marked `deprecated: true`
+- Prefer typed interfaces over `any` for responses
+
 ### RBAC
 - `src/lib/rbac.ts` — role definitions and permission checks
 - `src/contexts/RBACContext.tsx` — provides current user role
