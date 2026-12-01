@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { Plus, Trophy, Calendar, Users, BarChart3, Edit, Trash2 } from 'lucide-react';
 import ProtectedRoute from '../components/ProtectedRoute';
 import { api, Tournament } from '../../lib/api';
+import { formatDate } from '@/lib/dates';
 
 export default function TournamentsPage() {
   const t = useTranslations('tournaments');
@@ -153,7 +154,7 @@ export default function TournamentsPage() {
                   <div className="mt-4 grid grid-cols-2 gap-4 text-sm text-gray-600">
                     <div className="flex items-center">
                       <Calendar className="h-4 w-4 mr-1" />
-                      <span>{new Date(tournament.startDate).toLocaleDateString()}</span>
+                      <span>{formatDate(tournament.startDate)}</span>
                     </div>
                     <div className="flex items-center">
                       <Users className="h-4 w-4 mr-1" />

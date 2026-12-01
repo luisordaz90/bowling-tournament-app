@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { api, Tournament, Match, Team } from '../../../../../../lib/api';
 import Breadcrumb from '../../../../../components/Breadcrumb';
+import { formatDate } from '@/lib/dates';
 
 export default function SessionMatchesPage() {
   const params = useParams();
@@ -262,7 +263,7 @@ export default function SessionMatchesPage() {
                           {match.matchDate && (
                             <div className="flex items-center">
                               <Calendar className="h-4 w-4 mr-1" />
-                              <span>{new Date(match.matchDate).toLocaleDateString()}</span>
+                              <span>{formatDate(match.matchDate)}</span>
                             </div>
                           )}
                           {match.weekNumber && (

@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { EnhancedProtectedRoute } from '@/components/rbac/EnhancedProtectedRoute';
 import { UserRole } from '@/lib/rbac';
 import Breadcrumb from '@/app/components/Breadcrumb';
+import { toDateInputValue } from '@/lib/dates';
 
 interface FormData {
   name: string;
@@ -73,16 +74,11 @@ export default function EditTournamentPage() {
         const tournament = tournamentResponse;
 
         // Format dates for input fields
-        const formatDateForInput = (dateString: string) => {
-          const date = new Date(dateString);
-          return date.toISOString().split('T')[0];
-        };
-
         setFormData({
           name: tournament.name,
           description: tournament.description || '',
-          startDate: formatDateForInput(tournament.startDate),
-          endDate: formatDateForInput(tournament.endDate),
+          startDate: toDateInputValue(tournament.startDate),
+          endDate: toDateInputValue(tournament.endDate),
           maxTeams: tournament.maxTeams.toString(),
           totalSessions: tournament.totalSessions.toString(),
           sessionType: tournament.sessionType,

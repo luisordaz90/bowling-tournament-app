@@ -22,6 +22,7 @@ import {
 import ProtectedRoute from '../../components/ProtectedRoute';
 import Breadcrumb from '../../components/Breadcrumb';
 import { api, Match, Team, Player, PlayerMatchScore, TeamMatchScore } from '../../../lib/api';
+import { formatDate } from '@/lib/dates';
 
 interface TeamPlayer {
   id: string;
@@ -283,7 +284,7 @@ export default function MatchDetailsPage() {
                   {match.matchDate && (
                     <div className="flex items-center">
                       <Calendar className="h-4 w-4 mr-1" />
-                      <span>{new Date(match.matchDate).toLocaleDateString()}</span>
+                      <span>{formatDate(match.matchDate)}</span>
                     </div>
                   )}
                   {match.sessionNumber && (
@@ -680,7 +681,7 @@ export default function MatchDetailsPage() {
                     {match.matchDate && (
                       <div className="flex justify-between">
                         <dt className="text-gray-500">Date:</dt>
-                        <dd className="font-medium">{new Date(match.matchDate).toLocaleDateString()}</dd>
+                        <dd className="font-medium">{formatDate(match.matchDate)}</dd>
                       </div>
                     )}
                     {match.sessionNumber && (
