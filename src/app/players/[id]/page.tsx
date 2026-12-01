@@ -9,6 +9,7 @@ import ProtectedRoute from '../../components/ProtectedRoute';
 import Breadcrumb from '../../components/Breadcrumb';
 import { AdminOrLeagueAdmin } from '@/components/rbac/PermissionGate';
 import { api } from '../../../lib/api';
+import { formatDate } from '@/lib/dates';
 
 interface PlayerInfo {
   id: string;
@@ -242,7 +243,7 @@ export default function PlayerDetailPage() {
                             </span>
                             {m.startDate && (
                               <p className="text-xs text-gray-400 mt-1">
-                                {new Date(m.startDate).toLocaleDateString()}
+                                {formatDate(m.startDate)}
                               </p>
                             )}
                           </div>

@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { api, Tournament, ScheduleSummary, Match, LeagueSession as Session } from '../../../../../lib/api';
 import Breadcrumb from '../../../../components/Breadcrumb';
+import { formatDate } from '@/lib/dates';
 
 export default function ScheduleSummaryPage() {
   const params = useParams();
@@ -289,7 +290,7 @@ export default function ScheduleSummaryPage() {
                 <div className="space-y-3">
                   <div className="flex items-center text-sm text-gray-600">
                     <Calendar className="h-4 w-4 mr-2" />
-                    {new Date(session.sessionDate).toLocaleDateString()}
+                    {formatDate(session.sessionDate)}
                   </div>
                   
                   <div className="flex items-center text-sm text-gray-600">

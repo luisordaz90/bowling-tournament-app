@@ -29,6 +29,7 @@ import { PermissionGate } from '@/components/rbac/PermissionGate';
 import { usePermissions } from '@/hooks/usePermissions';
 import { UserRole } from '@/lib/rbac';
 import { api, Tournament, Team, Match, ScheduleSummary } from '../../lib/api';
+import { formatDate } from '@/lib/dates';
 
 export default function MatchesPage() {
   const [tournaments, setTournaments] = useState<Tournament[]>([]);
@@ -419,7 +420,7 @@ export default function MatchesPage() {
                           {match.matchDate && (
                             <div className="flex items-center">
                               <Calendar className="h-4 w-4 mr-1" />
-                              <span>{new Date(match.matchDate).toLocaleDateString()}</span>
+                              <span>{formatDate(match.matchDate)}</span>
                             </div>
                           )}
                           {match.sessionNumber && (

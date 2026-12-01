@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { api, Tournament, LeagueSession as Session, Match } from '../../../../lib/api';
 import Breadcrumb from '../../../components/Breadcrumb';
+import { formatDate } from '@/lib/dates';
 
 export default function SessionsPage() {
   const params = useParams();
@@ -299,8 +300,7 @@ export default function SessionsPage() {
                           Session {session.sessionNumber}
                         </h3>
                         <p className="text-sm text-gray-500">
-                          {new Date(session.sessionDate).toLocaleDateString()} at{' '}
-                          {new Date(session.sessionDate).toLocaleTimeString()}
+                          {formatDate(session.sessionDate)}
                         </p>
                       </div>
                     </div>

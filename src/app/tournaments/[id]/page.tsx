@@ -8,6 +8,7 @@ import { Trophy, Users, Calendar, BarChart3, ArrowLeft, Plus, Target, Settings, 
 import ProtectedRoute from '../../components/ProtectedRoute';
 import Breadcrumb from '../../components/Breadcrumb';
 import { api, Tournament, Player } from '../../../lib/api';
+import { formatDate } from '@/lib/dates';
 
 export default function TournamentDetailPage() {
   const params = useParams();
@@ -209,7 +210,7 @@ export default function TournamentDetailPage() {
               <div className="ml-3">
                 <p className="text-sm font-medium text-gray-500">Duration</p>
                 <p className="text-lg font-semibold text-gray-900">
-                  {new Date(tournament.startDate).toLocaleDateString()} - {new Date(tournament.endDate).toLocaleDateString()}
+                  {formatDate(tournament.startDate)} - {formatDate(tournament.endDate)}
                 </p>
               </div>
             </div>
