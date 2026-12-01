@@ -230,7 +230,7 @@ export default function SessionsPage() {
                   Session Date *
                 </label>
                 <input
-                  type="datetime-local"
+                  type="date"
                   id="sessionDate"
                   value={newSession.sessionDate}
                   onChange={(e) => setNewSession({ ...newSession, sessionDate: e.target.value })}
