@@ -134,13 +134,13 @@ export interface PlayerDashboard {
     joinedDate: string;
   }>;
   overallStatistics: {
-    tournamentsPlayed: string;
-    totalGames: string;
-    totalPins: string;
-    overallAverage: string;
-    careerHighGame: string;
-    careerHighSeries: string;
-    totalMatches: string;
+    tournamentsPlayed: number;
+    totalGames: number;
+    totalPins: number;
+    overallAverage: number;
+    careerHighGame: number;
+    careerHighSeries: number;
+    totalMatches: number;
   };
   recentTournamentStats: Array<{
     tournamentId: string;
