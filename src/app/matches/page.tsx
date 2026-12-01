@@ -133,8 +133,8 @@ export default function MatchesPage() {
     }
     
     try {
-      const result = await api.schedule.clear(selectedTournament);
-      alert(result.message);
+      await api.schedule.clear(selectedTournament);
+      alert('Tournament schedule cleared');
       fetchMatches(selectedTournament);
       fetchScheduleSummary(selectedTournament);
     } catch (err: any) {

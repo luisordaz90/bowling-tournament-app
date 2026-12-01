@@ -271,7 +271,10 @@ class ApiClient {
       throw new Error(errorData.error || `HTTP error! status: ${response.status}`);
     }
 
-    return response.json();
+    // DELETE returns 204 with no body (API Response Convention 4)
+    if (response.status === 204) return undefined as T;
+    const text = await response.text();
+    return (text ? JSON.parse(text) : undefined) as T;
   }
 
   // ── Leagues ─────────────────────────────────────────────────────────────
@@ -486,7 +489,7 @@ class ApiClient {
 
     /** Delete scores for a player in a session. */
     deleteScore: (tournamentId: string, sessionNumber: number, playerId: string, teamId: string) =>
-      this.request<any>(`/tournaments/${tournamentId}/sessions/${sessionNumber}/scores/${playerId}`, {
+      this.request<void>(`/tournaments/${tournamentId}/sessions/${sessionNumber}/scores/${playerId}`, {
         method: 'DELETE',
         body: JSON.stringify({ teamId }),
       }),
@@ -517,7 +520,7 @@ class ApiClient {
       this.request<any>(`/tournaments/${tournamentId}/schedule/validate`),
 
     clear: (tournamentId: string) =>
-      this.request<{ message: string }>(`/tournaments/${tournamentId}/schedule`, {
+      this.request<void>(`/tournaments/${tournamentId}/schedule`, {
         method: 'DELETE',
       }),
   };
@@ -602,7 +605,7 @@ class ApiClient {
       this.request<any[]>(`/registrations/players?tournamentId=${tournamentId}&teamId=${teamId}`),
 
     removePlayer: (playerId: string, tournamentId: string, teamId: string) =>
-      this.request<{ message: string }>(
+      this.request<void>(
         `/registrations/players/${playerId}?tournamentId=${tournamentId}&teamId=${teamId}`,
         { method: 'DELETE' }
       ),
