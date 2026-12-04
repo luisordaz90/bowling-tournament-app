@@ -10,6 +10,17 @@ import { UserRole } from '@/lib/rbac';
 import Breadcrumb from '@/app/components/Breadcrumb';
 import { toDateInputValue } from '@/lib/dates';
 
+// The service only allows draft → active → completed and draft | active → cancelled
+// (KAN-48); completed and cancelled are final.
+const STATUS_OPTIONS = {
+  draft: ['draft', 'active', 'cancelled'],
+  active: ['active', 'completed', 'cancelled'],
+  completed: ['completed'],
+  cancelled: ['cancelled'],
+} as const;
+
+const STATUS_LABELS = { draft: 'Draft', active: 'Active', completed: 'Completed', cancelled: 'Cancelled' } as const;
+
 interface FormData {
   name: string;
   description: string;
@@ -50,6 +61,8 @@ export default function EditTournamentPage() {
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
+  // Status as stored, which decides the statuses the form may offer
+  const [savedStatus, setSavedStatus] = useState<FormData['status']>('draft');
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
@@ -85,6 +98,7 @@ export default function EditTournamentPage() {
           status: tournament.status,
           sessionsCompleted: tournament.sessionsCompleted.toString(),
         });
+        setSavedStatus(tournament.status);
 
         // Load all teams
         const teamsResponse = await api.teams.getAll();
@@ -727,10 +741,9 @@ export default function EditTournamentPage() {
                   onChange={(e) => handleInputChange('status', e.target.value as any)}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
-                  <option value="draft">Draft</option>
-                  <option value="active">Active</option>
-                  <option value="completed">Completed</option>
-                  <option value="cancelled">Cancelled</option>
+                  {STATUS_OPTIONS[savedStatus].map(status => (
+                    <option key={status} value={status}>{STATUS_LABELS[status]}</option>
+                  ))}
                 </select>
               </div>
 
